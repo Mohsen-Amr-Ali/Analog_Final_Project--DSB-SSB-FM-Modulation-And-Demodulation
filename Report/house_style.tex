@@ -1,0 +1,264 @@
+% ============================================================
+%   HOUSE STYLE -- Alexandria University engineering reports
+%   Shared by Report/main.tex and Study_Guide/study_guide.tex
+%   (load with \input{...}; set the user variables BEFORE \maketitlepage)
+% ============================================================
+
+% --- PAGE & LANGUAGE ---
+\usepackage[a4paper, top=2.54cm, bottom=2.54cm, left=2.54cm, right=2.54cm]{geometry}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath} % Loaded before newtxmath to prevent clashes
+\usepackage{amssymb}
+
+% Times-like serif. newtx is the house font; mathptmx is only a fallback
+% for TeX installations that do not ship newtx.
+\IfFileExists{newtxtext.sty}{%
+	\usepackage{newtxtext, newtxmath}%
+}{%
+	\usepackage{mathptmx}%
+}
+
+% --- FORMATTING ---
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[justification=centering, font=small, labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\sisetup{per-mode=symbol, detect-all}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{listings, skins, breakable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+\setlist{itemsep=0.25em, topsep=0.4em}
+
+% Fix spacing for List of Listings numbers
+\makeatletter
+\renewcommand*\l@lstlisting[2]{\@dottedtocline{1}{1.5em}{3.2em}{#1}{#2}}
+\makeatother
+
+% Heading sizes: Heading 1 (16pt), Heading 2 (14pt), Heading 3 (13pt)
+\titleformat{\section}{\fontsize{16}{19.2}\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\fontsize{14}{16.8}\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\fontsize{13}{15.6}\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\section}{0pt}{3ex plus 1ex minus 0.2ex}{1.5ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{2ex plus 0.5ex minus 0.2ex}{1ex plus 0.2ex}
+\titlespacing*{\subsubsection}{0pt}{1.6ex plus 0.5ex minus 0.2ex}{0.8ex plus 0.2ex}
+
+\setlength{\headheight}{15pt}
+
+% ============================================================
+%                  COLORS
+% ============================================================
+\definecolor{termbg}{RGB}{30,30,30}
+\definecolor{termtext}{RGB}{230,230,230}
+\definecolor{codebg}{HTML}{F6F8FA}      % Light gray background
+\definecolor{codeborder}{HTML}{6B7280}  % Darker border color
+\definecolor{titlebg}{HTML}{E1E4E8}     % Darker gray title background
+\definecolor{textmain}{HTML}{000000}
+\definecolor{titletext}{HTML}{333333}
+\definecolor{mlblue}{HTML}{0000FF}      % Keywords (classic MATLAB)
+\definecolor{mlgreen}{HTML}{228B22}     % Comments
+\definecolor{mlstring}{HTML}{A020F0}    % Strings
+\definecolor{accent}{HTML}{0072BD}      % MATLAB default plot blue
+\definecolor{accentlight}{HTML}{E8F1F8}
+\definecolor{warnbg}{HTML}{FFF6E5}
+\definecolor{warnframe}{HTML}{D95319}
+
+% ============================================================
+%                  MATLAB LISTING STYLE
+% ============================================================
+\lstdefinestyle{modernmatlab}{
+	language=Matlab,
+	basicstyle=\ttfamily\footnotesize\color{textmain},
+	keywordstyle=\color{mlblue},
+	commentstyle=\color{mlgreen},
+	stringstyle=\color{mlstring},
+	numberstyle=\tiny\color{black!50},
+	numbers=left,
+	stepnumber=1,
+	numbersep=9pt,
+	showstringspaces=false,
+	breaklines=true,
+	breakatwhitespace=false,
+	columns=fullflexible,
+	keepspaces=true,
+	morekeywords={tiledlayout, nexttile, xline, exportgraphics, sosfilt, zp2sos},
+	literate={=}{\allowbreak=}1 {-}{\allowbreak-}1,
+	backgroundcolor=\color{white},
+	frame=single, framerule=0pt, rulecolor=\color{white},
+	framesep=5pt, framexleftmargin=0pt,
+	xrightmargin=5pt, % keeps the padded white area inside the card
+}
+
+\lstset{
+	basicstyle=\ttfamily\footnotesize,
+	breaklines=true,
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	frame=single,
+	backgroundcolor=\color{white},
+	captionpos=b,
+	aboveskip=0.5em,
+	belowskip=0.5em
+}
+
+% --- TERMINAL BOX (typed inline) ---
+\newtcblisting{terminalbox}{
+	enhanced, colback=termbg, colupper=termtext, colframe=termbg, arc=6pt, boxrule=0pt, center, width=0.92\linewidth, top=8pt, bottom=8pt, left=12pt, right=12pt, listing only,
+	listing options={ backgroundcolor=\color{termbg}, basicstyle=\ttfamily\footnotesize\color{termtext}, numbers=none, breaklines=true, showstringspaces=false, frame=none, aboveskip=0pt, belowskip=0pt, columns=fixed }
+}
+
+% --- CODE CARD ---
+\tcbset{
+	codecard/.style={
+		enhanced, breakable,
+		colback=codebg, colframe=codeborder, coltitle=titletext, colbacktitle=titlebg,
+		fonttitle=\sffamily\bfseries,
+		boxrule=0.5pt, titlerule=0.25pt, arc=4pt, auto outer arc,
+		toptitle=1ex, bottomtitle=1ex,
+		left=19pt, lefttitle=1em, right=10pt, top=6pt, bottom=6pt,
+	},
+	% Highlighted note box (used for answers to the handout questions)
+	notebox/.style={
+		enhanced,
+		colback=accentlight, colframe=accent, boxrule=0.6pt, arc=3pt,
+		left=8pt, right=8pt, top=5pt, bottom=5pt,
+		fonttitle=\bfseries, coltitle=white, colbacktitle=accent,
+	},
+	warnbox/.style={
+		enhanced,
+		colback=warnbg, colframe=warnframe, boxrule=0.6pt, arc=3pt,
+		left=8pt, right=8pt, top=5pt, bottom=5pt,
+		fonttitle=\bfseries, coltitle=white, colbacktitle=warnframe,
+	},
+}
+\newtcolorbox{answer}[1][]{notebox, title={#1}}
+\newtcolorbox{caution}[1][]{warnbox, title={#1}}
+
+% ============================================================
+%              ROBUST FILE HANDLING
+% ============================================================
+
+% Image that degrades to a labelled placeholder if the file is missing
+\newcommand{\safeinclude}[2][]{%
+	\IfFileExists{#2}{%
+		\includegraphics[#1]{#2}%
+	}{%
+		\fbox{\parbox[c][3cm][c]{0.8\linewidth}{%
+				\centering \textbf{Missing Image}\\[0.5em]
+				\small \texttt{\expandafter\detokenize\expandafter{#2}}%
+		}}%
+	}%
+}
+
+% Code card read directly from the code folder
+% #1 = Display title (filename), #2 = file path, #3 = caption (below the card)
+\newcommand{\safelstinputlisting}[3]{%
+	\IfFileExists{#2}{%
+		\begin{tcolorbox}[codecard, title={\texttt{#1}}]
+			\lstinputlisting[style=modernmatlab, nolol=true, caption={}]{#2}
+		\end{tcolorbox}
+		\vspace{-0.5em}
+		\captionsetup{hypcap=false}%
+		\captionof{lstlisting}[\texttt{#1}]{#3}
+		\vspace{1.2em}
+	}{%
+		\begin{center}
+			\fbox{\parbox[c][3cm][c]{0.9\linewidth}{%
+					\centering \textbf{Code File Placeholder}\\[0.5em]
+					\small Missing File:\\[0.5em]
+					\textbf{\texttt{\expandafter\detokenize\expandafter{#2}}}%
+			}}
+		\end{center}
+		\vspace{1.2em}
+	}%
+}
+
+% Terminal box read from a results log written by the MATLAB scripts
+% #1 = file path, #2 = caption
+\newcommand{\safeterminal}[2]{%
+	\IfFileExists{#1}{%
+		\par\noindent\begin{minipage}{\linewidth}% keeps the log and its caption on one page
+		\begin{tcolorbox}[enhanced, colback=termbg, colframe=termbg, arc=6pt, boxrule=0pt,
+			width=0.95\linewidth, center, top=6pt, bottom=6pt, left=10pt, right=10pt]
+			\lstinputlisting[backgroundcolor=\color{termbg}, basicstyle=\ttfamily\scriptsize\color{termtext},
+			numbers=none, breaklines=true, showstringspaces=false, frame=none, aboveskip=0pt, belowskip=0pt,
+			columns=fixed, nolol=true]{#1}
+		\end{tcolorbox}
+		\vspace{-0.4em}
+		\captionsetup{hypcap=false}%
+		\captionof{lstlisting}{#2}
+		\end{minipage}\par
+		\vspace{0.8em}
+	}{%
+		\begin{center}
+			\fbox{\parbox[c][2cm][c]{0.9\linewidth}{%
+					\centering \textbf{Results Log Not Found}\\[0.3em]
+					\small Run the MATLAB scripts first: \texttt{\expandafter\detokenize\expandafter{#1}}%
+			}}
+		\end{center}
+	}%
+}
+
+% Standard figure: \fig{width}{path}{caption}{label}
+\newcommand{\fig}[4]{%
+	\begin{figure}[H]
+		\centering
+		\safeinclude[width=#1\textwidth, height=0.42\textheight, keepaspectratio]{#2}
+		\caption{#3}
+		\label{#4}
+	\end{figure}%
+}
+
+% Shorthands used in the text
+\newcommand{\fc}{f_c}
+\newcommand{\mhat}{\hat{m}(t)}
+\newcommand{\ud}{\,\mathrm{d}}
+
+% ============================================================
+%              TITLE PAGE (uses the user variables)
+% ============================================================
+\newcommand{\maketitlepage}{%
+	\begin{titlepage}
+		\begin{center}
+			\safeinclude[width=0.18\textwidth, height=0.13\textheight, keepaspectratio]{\imgAULogo}\\[0.5cm]
+			{\Large \textbf{Alexandria University}}\\[0.3em]
+			{\large Faculty of Engineering}\\[0.15em]
+			{\large \departmentName}\\[1.2cm]
+
+			{\LARGE \courseName}\\[0.35cm]
+			{\Huge \textbf{\projectTitle}}\\[0.3cm]
+			{\large \itshape \projectSubtitle}\\[1.0cm]
+
+			\textbf{Team Members:}\\[0.6em]
+			\teamTable\\[0.9cm]
+
+			\ifdefined\imgQRCode
+				\href{\repoURL}{\safeinclude[width=0.24\textwidth, height=0.16\textheight, keepaspectratio]{\imgQRCode}}\\[0.2em]
+				{\footnotesize \textit{Scan or click to view the project repository}}\\
+			\fi
+
+			\vfill
+			\textit{Alexandria University, Faculty of Engineering}\\
+			\textit{\departmentName}\\[0.15cm]
+			\rule{0.5\textwidth}{0.4pt}\\
+			\textbf{Academic Semester:} \academicYear\\[0.2em]
+			\textbf{Submission Date:} \submissionDate
+		\end{center}
+	\end{titlepage}
+}

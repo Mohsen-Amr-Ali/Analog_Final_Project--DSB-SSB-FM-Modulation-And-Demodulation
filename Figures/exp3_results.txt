@@ -1,0 +1,8 @@
+[NBFM] beta = 0.10 -> kf = 1972.5 Hz per unit amplitude, peak deviation = 0.40 kHz
+       Carson bandwidth 2(beta + 1)W = 8.8 kHz, holding 99.9995 % of the power
+       Phase deviation phi(t): peak = 2.23 rad, RMS = 0.58 rad
+       Demodulation error = 1.14 %
+[WBFM] beta = 5.00 -> kf = 98625.3 Hz per unit amplitude, peak deviation = 20.00 kHz
+       Carson bandwidth 2(beta + 1)W = 48.0 kHz, holding 99.9999 % of the power
+       Phase deviation phi(t): peak = 111.63 rad, RMS = 28.77 rad
+       Demodulation error = 1.09 %

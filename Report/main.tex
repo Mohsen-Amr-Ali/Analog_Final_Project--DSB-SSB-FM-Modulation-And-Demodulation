@@ -1,0 +1,539 @@
+\documentclass[12pt, a4paper]{article}
+
+% ============================================================
+%                  HOUSE STYLE (packages, boxes, macros)
+% ============================================================
+\input{house_style.tex}
+
+% ============================================================
+%                  USER VARIABLES & PATHS
+% ============================================================
+
+% --- TEAM (sorted by ID) ---
+\newcommand{\memberOne}{Malak Hussein -- 8831}
+\newcommand{\memberTwo}{Moatassem Khaled -- 9183}
+\newcommand{\memberThree}{Hazem Essam -- 9255}
+\newcommand{\memberFour}{Ziad Abdelnasser -- 9379}
+\newcommand{\memberFive}{Youssef Amr -- 9407}
+\newcommand{\memberSix}{Mohamed Ashraf -- 9621}
+\newcommand{\memberSeven}{Mohsen Amr -- 9655}
+
+% Two columns, read top-to-bottom then left-to-right (ascending IDs)
+\newcommand{\teamTable}{%
+	\begin{tabular}{l@{\hspace{3em}}l}
+		\memberOne   & \memberFive  \\
+		\memberTwo   & \memberSix   \\
+		\memberThree & \memberSeven \\
+		\memberFour  &              \\
+	\end{tabular}%
+}
+
+% --- DOCUMENT INFO ---
+\newcommand{\courseName}{Analog Communications (EEC386)}
+\newcommand{\projectTitle}{Final Project Report}
+\newcommand{\projectSubtitle}{DSB, SSB and FM Modulation \& Demodulation}
+\newcommand{\departmentName}{Computer and Communications Department}
+\newcommand{\academicYear}{Fall 2026/2027}
+\newcommand{\repoURL}{https://github.com/Mohsen-Amr-Ali/Analog_Final_Project--DSB-SSB-FM-Modulation-And-Demodulation}
+\newcommand{\submissionDate}{December 11, 2026}
+
+% --- FOLDERS (the report reads straight from the project folders) ---
+\newcommand{\codeDir}{../Code}
+\newcommand{\figDir}{../Figures}
+\newcommand{\imgAULogo}{college_logo.png}
+\newcommand{\imgQRCode}{github_qr.png}
+
+% --- CODE PATHS ---
+\newcommand{\codeExpOne}{\codeDir/exp1_dsb.m}
+\newcommand{\codeExpTwo}{\codeDir/exp2_ssb.m}
+\newcommand{\codeExpThree}{\codeDir/exp3_fm.m}
+\newcommand{\codeRunAll}{\codeDir/run_all.m}
+\newcommand{\utilDir}{\codeDir/utils}
+
+% --- RESULT LOGS (written by the MATLAB scripts) ---
+\newcommand{\logExpOne}{\figDir/exp1_results.txt}
+\newcommand{\logExpTwo}{\figDir/exp2_results.txt}
+\newcommand{\logExpThree}{\figDir/exp3_results.txt}
+
+% --- EXPERIMENT 1 FIGURES ---
+\newcommand{\imgOriginal}{\figDir/exp1_01_original.png}
+\newcommand{\imgFiltered}{\figDir/exp1_02_filtered.png}
+\newcommand{\imgDsbTc}{\figDir/exp1_03_dsb_tc.png}
+\newcommand{\imgDsbSc}{\figDir/exp1_04_dsb_sc.png}
+\newcommand{\imgEnvTc}{\figDir/exp1_05_env_tc.png}
+\newcommand{\imgEnvSc}{\figDir/exp1_06_env_sc.png}
+\newcommand{\imgCohZero}{\figDir/exp1_07_coherent_snr0.png}
+\newcommand{\imgCohTen}{\figDir/exp1_08_coherent_snr10.png}
+\newcommand{\imgCohThirty}{\figDir/exp1_09_coherent_snr30.png}
+\newcommand{\imgFreqErr}{\figDir/exp1_10_freq_error.png}
+\newcommand{\imgFreqErrSpec}{\figDir/exp1_10b_freq_error_spectrum.png}
+\newcommand{\imgPhaseErr}{\figDir/exp1_11_phase_error.png}
+
+% --- EXPERIMENT 2 FIGURES ---
+\newcommand{\imgSsbDsb}{\figDir/exp2_01_dsb_sc.png}
+\newcommand{\imgSsbIdeal}{\figDir/exp2_02_ssb_ideal.png}
+\newcommand{\imgSsbCohIdeal}{\figDir/exp2_03_coherent_ideal.png}
+\newcommand{\imgSsbButter}{\figDir/exp2_04_ssb_butter.png}
+\newcommand{\imgSsbButterResp}{\figDir/exp2_04b_butter_response.png}
+\newcommand{\imgSsbCohButter}{\figDir/exp2_05_coherent_butter.png}
+\newcommand{\imgSsbButterCmp}{\figDir/exp2_05b_butter_vs_original.png}
+\newcommand{\imgSsbZero}{\figDir/exp2_06_coherent_snr0.png}
+\newcommand{\imgSsbTen}{\figDir/exp2_07_coherent_snr10.png}
+\newcommand{\imgSsbThirty}{\figDir/exp2_08_coherent_snr30.png}
+\newcommand{\imgSsbTc}{\figDir/exp2_09_ssb_tc.png}
+\newcommand{\imgSsbTcEnv}{\figDir/exp2_10_ssb_tc_envelope.png}
+
+% --- EXPERIMENT 3 FIGURES ---
+\newcommand{\imgNbfm}{\figDir/exp3_01_nbfm_spectrum.png}
+\newcommand{\imgWbfm}{\figDir/exp3_02_wbfm_spectrum.png}
+\newcommand{\imgNbfmDemod}{\figDir/exp3_03_nbfm_demod.png}
+\newcommand{\imgWbfmDemod}{\figDir/exp3_04_wbfm_demod.png}
+
+% ============================================================
+%                  DOCUMENT BEGIN
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Analog Communications}
+\rhead{Final Project Report}
+\cfoot{\thepage}
+
+\begin{document}
+
+	\maketitlepage
+
+	% ------------------------------------------------------------
+	% FRONT MATTER
+	% ------------------------------------------------------------
+	\pagenumbering{roman}
+	\tableofcontents
+	\newpage
+
+	\phantomsection
+	\addcontentsline{toc}{section}{List of Figures}
+	\listoffigures
+	\vspace{1cm}
+
+	\phantomsection
+	\renewcommand{\lstlistlistingname}{List of Listings}
+	\addcontentsline{toc}{section}{\lstlistlistingname}
+	\lstlistoflistings
+	\vspace{1cm}
+
+	\phantomsection
+	\addcontentsline{toc}{section}{List of Tables}
+	\listoftables
+
+	\newpage
+	\pagenumbering{arabic}
+
+	% ============================================================
+	\section{Project Overview}
+	% ============================================================
+
+	\subsection{Objective}
+
+	Every analog communication system follows the same chain: a source produces a message $m(t)$, a transmitter impresses it on a high-frequency carrier, the channel adds noise, and a receiver recovers an estimate of $m(t)$. This project simulates that chain in MATLAB for three modulation schemes using a real speech recording as the message:
+
+	\begin{enumerate}
+		\item \textbf{Double Sideband (DSB)} with a transmitted carrier (DSB-TC) and with a suppressed carrier (DSB-SC), received by envelope and coherent detectors, including AWGN and local-oscillator errors.
+		\item \textbf{Single Sideband (SSB)}, generated by the filtering method with ideal and practical (Butterworth) filters, received coherently and, with a transmitted carrier, by an envelope detector.
+		\item \textbf{Frequency Modulation (FM)} in both its narrowband (NBFM) and wideband (WBFM) forms, received by a differentiator followed by an envelope detector.
+	\end{enumerate}
+
+	As required by the handout, no built-in modulation functions (\texttt{ammod}, \texttt{amdemod}, \texttt{fmmod}, \ldots) were used; every modulator and detector is written from its defining equation.
+
+	\subsection{Simulation Setup}
+
+	The message is the provided \texttt{eric.wav} speech clip ($\approx 8.57$~s). A sampled signal can only represent frequencies below half its sampling rate, so a \SI{100}{\kilo\hertz} carrier cannot exist at the \SI{48}{\kilo\hertz} audio rate. Every modulated signal therefore lives on a finer time grid than the audio ($F_s = 5f_c$), and every received signal is brought back to the audio rate before it is played or compared with the original.
+
+	\begin{table}[H]
+		\centering
+		\caption{Simulation Parameters (common to all experiments)}
+		\label{tab:params}
+		\begin{tabular}{@{}llc@{}}
+			\toprule
+			\textbf{Parameter} & \textbf{Symbol} & \textbf{Value} \\
+			\midrule
+			Audio sampling frequency & $f_{s}$ & \SI{48}{\kilo\hertz} \\
+			Message bandwidth (ideal LPF) & $W$ & \SI{4}{\kilo\hertz} \\
+			Carrier frequency & $f_c$ & \SI{100}{\kilo\hertz} \\
+			Simulation sampling frequency & $F_s = 5f_c$ & \SI{500}{\kilo\hertz} \\
+			DSB-TC / SSB-TC carrier level & $A = 2\max|m(t)|$ & $\mu = 0.5$ \\
+			Channel SNR values & -- & \SIlist{0;10;30}{\decibel} \\
+			FM modulation indices & $\beta$ & 0.1 (NBFM), 5 (WBFM) \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	\subsection{Code Organization}
+
+	The code is split the same way the theory is: one script per experiment that follows the handout's steps in order, and a set of small helper functions, one per operation, that the three scripts share. Running \texttt{run\_all.m} executes all three experiments, saves every figure to \texttt{Figures/}, every received signal to \texttt{Audio/}, and every numerical result to a log file. This report reads the code, the figures and the logs \emph{directly} from those folders, so re-running the simulation and recompiling the report is enough to update every listing, plot and number below.
+
+	\begin{table}[H]
+		\centering
+		\caption{Project Files}
+		\label{tab:files}
+		\small
+		\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}X@{}}
+			\toprule
+			\textbf{File} & \textbf{Purpose} \\
+			\midrule
+			\texttt{run\_all.m} & Runs the three experiments in order. \\
+			\texttt{exp1\_dsb.m}, \texttt{exp2\_ssb.m}, \texttt{exp3\_fm.m} & One script per experiment, sectioned by handout step. \\
+			\midrule
+			\texttt{ideal\_filter.m} & Brick-wall low-pass / band-pass filter applied on the FFT. \\
+			\texttt{coherent\_detect.m} & Mixer with a (possibly mistuned) local oscillator + ideal LPF. \\
+			\texttt{envelope\_detect.m} & Ideal envelope detector, $|\,\mathrm{hilbert}(x)\,|$. \\
+			\texttt{fm\_modulate.m}, \texttt{fm\_demodulate.m} & FM with a chosen $\beta$; differentiator + envelope detector. \\
+			\texttt{add\_noise.m} & AWGN at a target SNR (same as \texttt{awgn(\ldots,'measured')}). \\
+			\texttt{get\_spectrum.m}, \texttt{freq\_axis.m} & Centered spectrum and its frequency axis (valid for odd and even lengths). \\
+			\texttt{relative\_error.m}, \texttt{spectral\_error.m} & Waveform and magnitude-spectrum error metrics. \\
+			\texttt{plot\_time\_freq.m}, \texttt{plot\_time.m}, \texttt{save\_figure.m} & Plotting and 300-dpi figure export. \\
+			\texttt{load\_message.m}, \texttt{play\_and\_save.m}, \texttt{log\_result.m}, \texttt{project\_root.m} & Input/output utilities. \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+
+	\subsection{Error Metric}
+
+	To judge each receiver objectively rather than only by ear, every received signal $y(t)$ is compared with the band-limited message $m(t)$ using the normalized RMS error
+	\begin{equation}
+		e = \frac{\lVert y - m \rVert}{\lVert m \rVert} \times 100\,\%,
+		\label{eq:err}
+	\end{equation}
+	where $0\,\%$ is a perfect copy and $100\,\%$ means the error is as strong as the message itself. For the noisy cases the output SNR, $10\log_{10}\!\left(\lVert m\rVert^2 / \lVert y-m\rVert^2\right)$, is reported as well.
+
+	\newpage
+	% ============================================================
+	\section{Experiment 1: Double Sideband Modulation}
+	% ============================================================
+
+	\subsection{Theory}
+
+	\subsubsection{DSB-SC}
+	The DSB-SC signal is the product of the message and the carrier,
+	\begin{equation}
+		u_{\text{SC}}(t) = A_c\, m(t)\cos(2\pi f_c t)
+		\quad\Longleftrightarrow\quad
+		U_{\text{SC}}(f) = \frac{A_c}{2}\big[M(f-f_c) + M(f+f_c)\big],
+		\label{eq:dsbsc}
+	\end{equation}
+	so the whole message spectrum is copied to $\pm f_c$. Each copy contains a lower and an upper sideband, giving a transmission bandwidth of $B_T = 2W = \SI{8}{\kilo\hertz}$. All of the transmitted power carries information, but there is no carrier component for the receiver to lock onto.
+
+	\subsubsection{DSB-TC (Conventional AM)}
+	Adding a DC level $A$ to the message before multiplying gives
+	\begin{equation}
+		u_{\text{TC}}(t) = \big[A + m(t)\big]\cos(2\pi f_c t),
+		\qquad \mu = \frac{\max|m(t)|}{A} = \frac{1}{2},
+		\label{eq:dsbtc}
+	\end{equation}
+	whose spectrum is the DSB-SC spectrum plus two carrier impulses $\tfrac{A}{2}\delta(f\mp f_c)$. Because $\mu<1$, $A+m(t)$ never changes sign, so the envelope of $u_{\text{TC}}(t)$ is exactly $A+m(t)$. The price is power: the carrier carries no information, and the power efficiency is
+	\begin{equation}
+		\eta = \frac{P_m}{A^2 + P_m}.
+	\end{equation}
+
+	\subsubsection{Detectors}
+	\begin{itemize}
+		\item \textbf{Envelope detector:} outputs $|u(t)|$'s envelope. For DSB-TC this is $A+m(t)$; for DSB-SC it is $|m(t)|$, a rectified (distorted) version of the message.
+		\item \textbf{Coherent detector:} multiplies by a local oscillator $2\cos\!\big(2\pi(f_c+\Delta f)t+\phi\big)$ and low-pass filters to $W$:
+		\begin{equation}
+			y(t) = m(t)\cos(2\pi\Delta f\,t + \phi).
+			\label{eq:coherent}
+		\end{equation}
+		With perfect synchronization ($\Delta f = 0$, $\phi=0$) the output is exactly $m(t)$; a frequency error turns the output into $m(t)$ multiplied by a slow cosine, and a phase error scales it by $\cos\phi$.
+	\end{itemize}
+
+	\subsection{Results}
+
+	\subsubsection{Steps 1--4: Message Spectrum and Band-Limiting}
+
+	The original speech signal and its spectrum are shown in Figure~\ref{fig:orig}. Most of the energy lies below \SI{1}{\kilo\hertz} (voice fundamental and first formants), with a long, weak tail extending to about \SI{11}{\kilo\hertz}. The ideal low-pass filter zeroes everything above \SI{4}{\kilo\hertz} (Figure~\ref{fig:filt}).
+
+	\fig{0.85}{\imgOriginal}{Original message $m(t)$ in time and frequency domain.}{fig:orig}
+	\fig{0.85}{\imgFiltered}{Message after the \SI{4}{\kilo\hertz} ideal low-pass filter.}{fig:filt}
+
+	Only about $4.5\,\%$ of the signal energy lies above \SI{4}{\kilo\hertz} (see the log in Listing~\ref{lst:logone}), so the filtered speech remains fully intelligible: it sounds slightly muffled, like telephone audio, because the high-frequency consonant detail (``s'', ``f'') is removed. The waveform error of the filter itself is about $21\,\%$; since the RMS error is the square root of the energy ratio, a small energy loss shows up as a larger RMS percentage.
+
+	\subsubsection{Step 5: DSB-TC and DSB-SC Modulation}
+
+	The filtered message is resampled to $F_s = \SI{500}{\kilo\hertz}$ and modulated. In Figure~\ref{fig:dsbtc} the DSB-TC waveform has a constant floor and ceiling around $\pm A$ on which the speech rides, and its spectrum shows a strong carrier impulse at \SI{100}{\kilo\hertz} with the two sidebands on either side. The DSB-SC waveform (Figure~\ref{fig:dsbsc}) has no constant level: its outline is $\pm|m(t)|$, so at this scale (where the carrier oscillations are too dense to resolve) it resembles the message itself. Its spectrum has \emph{no} carrier: only the two sidebands between \SI{96}{} and \SI{104}{\kilo\hertz}. The spectra are shown in dB and around $+f_c$ only; the $-f_c$ copy is the mirror image.
+
+	\fig{0.85}{\imgDsbTc}{DSB-TC modulated signal (spectrum in dB around $f_c$).}{fig:dsbtc}
+	\fig{0.85}{\imgDsbSc}{DSB-SC modulated signal (spectrum in dB around $f_c$).}{fig:dsbsc}
+
+	The carrier dominates the DSB-TC signal: with $A = 2\max|m(t)|$ the measured efficiency is below $1\,\%$, far less than the $\mu^2/(2+\mu^2) = 11\,\%$ of a single tone with $\mu=0.5$. Speech has a very high peak-to-average ratio, so $A$ is set by rare peaks while the average message power stays small.
+
+	\subsubsection{Steps 6--7: Envelope Detection}
+
+	\fig{0.85}{\imgEnvTc}{Envelope detector output for DSB-TC (carrier level removed) on top of the message.}{fig:envtc}
+	\fig{0.85}{\imgEnvSc}{Envelope detector output for DSB-SC on top of the message.}{fig:envsc}
+
+	\begin{answer}[Step 7: Which modulation can use the envelope detector?]
+		The envelope detector works \textbf{only with DSB-TC} (with $\mu \le 1$). For DSB-TC the recovered signal overlaps the message exactly (Figure~\ref{fig:envtc}, error $<0.1\,\%$) and sounds identical to the filtered audio. For DSB-SC the envelope is $|m(t)|$: every negative half of the message is flipped upward (Figure~\ref{fig:envsc}), the error exceeds $100\,\%$, and the audio is harsh and heavily distorted, because rectification creates new harmonics and a DC term. This is exactly why broadcast AM transmits the carrier: it wastes power at the transmitter so that millions of receivers can use the cheapest possible detector.
+	\end{answer}
+
+	\subsubsection{Step 8: Coherent Detection of DSB-SC under Noise}
+
+	White Gaussian noise is added to the DSB-SC signal at SNR $= 0$, $10$ and \SI{30}{\decibel}. Figures~\ref{fig:cohzero}--\ref{fig:cohthirty} show the received signals.
+
+	\fig{0.82}{\imgCohZero}{Coherent detection of DSB-SC at SNR $=\SI{0}{\decibel}$.}{fig:cohzero}
+	\fig{0.82}{\imgCohTen}{Coherent detection of DSB-SC at SNR $=\SI{10}{\decibel}$.}{fig:cohten}
+	\fig{0.82}{\imgCohThirty}{Coherent detection of DSB-SC at SNR $=\SI{30}{\decibel}$.}{fig:cohthirty}
+
+	Even at \SI{0}{\decibel} the speech is clearly intelligible, with an audible hiss and a visible noise floor in the silent gaps; at \SI{10}{\decibel} the hiss is faint, and at \SI{30}{\decibel} the output is indistinguishable from the original. The output SNR is consistently about \SI{18}{\decibel} \emph{higher} than the channel SNR. This is not a coincidence:
+	\begin{itemize}
+		\item The SNR is measured over the whole simulated band, $0$ to $F_s/2 = \SI{250}{\kilo\hertz}$, but the DSB-SC signal only occupies $2W = \SI{8}{\kilo\hertz}$. The receiver's low-pass filter rejects all noise outside that band: a gain of $250/8 = 31.25$ (\SI{14.9}{\decibel}).
+		\item The two sidebands add coherently (amplitudes add) while their noise adds incoherently (powers add), which gives the well-known DSB-SC detection gain of $2$ (\SI{3}{\decibel}).
+	\end{itemize}
+	Together, $10\log_{10}(62.5) = \SI{17.96}{\decibel}$, which matches the measured improvement. In the lecture's terms this is a figure of merit of exactly $1$: the reference $(\mathrm{SNR})_I$ is the received power over the noise in the message bandwidth, $P/(N_0W)$, which is $250/4 = 62.5$ times the full-band channel SNR used here, and DSB-SC delivers $(\mathrm{SNR})_O = (\mathrm{SNR})_I$.
+
+	\subsubsection{Step 9: Frequency Error}
+
+	\fig{0.85}{\imgFreqErr}{Coherent detection with the local oscillator at \SI{100.1}{\kilo\hertz}.}{fig:freqerr}
+	\fig{0.85}{\imgFreqErrSpec}{Spectrum of the output with a \SI{100}{\hertz} frequency error.}{fig:freqerrspec}
+
+	\begin{answer}[Step 9: The error, and the name of the phenomenon]
+		With $\Delta f = \SI{100}{\hertz}$, Equation~\eqref{eq:coherent} gives $y(t) = m(t)\cos(2\pi\cdot 100\,t)$. The message is multiplied by a slow cosine, so its amplitude swells and collapses to zero every \SI{5}{\milli\second} (visible in the zoom of Figure~\ref{fig:freqerr}), and its spectrum is the message spectrum shifted by $\pm\SI{100}{\hertz}$ (Figure~\ref{fig:freqerrspec}). The measured error is about $122\,\%$, matching the expected $\sqrt{\overline{(1-\cos)^2}} = \sqrt{1.5} = 122.5\,\%$. This is the \textbf{beat (beating) effect}: the two slightly different frequencies beat against each other at their difference frequency, and the speech sounds warbly and ``pulsing''. A \SI{0.1}{\percent} mismatch in the oscillator is enough to ruin the signal.
+	\end{answer}
+
+	\subsubsection{Step 10: Phase Error}
+
+	\fig{0.85}{\imgPhaseErr}{Coherent detection with a $20^\circ$ phase error.}{fig:phaseerr}
+
+	\begin{answer}[Step 10: Effect of a $20^\circ$ phase error]
+		With $\phi = 20^\circ$ the output is $m(t)\cos 20^\circ = 0.94\,m(t)$: the \emph{same} waveform, only attenuated by \SI{0.54}{\decibel} (Figure~\ref{fig:phaseerr}). The measured error ($5.99\,\%$) agrees closely with the theoretical $1-\cos 20^\circ = 6.03\,\%$, and the audio sounds unchanged (the playback is normalized to the same peak level, so even the \SI{0.5}{\decibel} drop in volume is removed). A constant phase error is therefore harmless as long as it is small; it becomes destructive only near $90^\circ$, where $\cos\phi \to 0$ and the output vanishes (the \emph{quadrature null effect}). A \emph{drifting} phase, however, behaves like the frequency error of Step 9.
+	\end{answer}
+
+	\subsubsection{Numerical Results}
+	\label{sec:logone}
+
+	\safeterminal{\logExpOne}{Experiment 1 results log (\texttt{Figures/exp1\_results.txt})\label{lst:logone}}
+
+	\subsection{MATLAB Implementation}
+
+	The script follows the handout's steps section by section. The modulators are a single line each (Equations~\eqref{eq:dsbsc} and \eqref{eq:dsbtc}); the detectors and the ideal filter are the shared helpers listed in Appendix~\ref{app:utils}.
+
+	\safelstinputlisting{exp1\_dsb.m}{\codeExpOne}{Experiment 1: DSB-TC and DSB-SC modulation and detection}
+
+	\newpage
+	% ============================================================
+	\section{Experiment 2: Single Sideband Modulation}
+	% ============================================================
+
+	\subsection{Theory}
+
+	The two sidebands of a DSB signal are mirror images of each other: each one carries the complete message. SSB transmits only one of them, halving the bandwidth to $B_T = W$. Removing the upper sideband of Equation~\eqref{eq:dsbsc} with a band-pass filter over $[f_c - W, f_c]$ (the \emph{filtering method}) leaves the lower sideband (LSB),
+	\begin{equation}
+		u_{\text{LSB}}(t) = \frac{A_c}{2}\Big[m(t)\cos(2\pi f_c t) + \hat{m}(t)\sin(2\pi f_c t)\Big],
+		\label{eq:ssb}
+	\end{equation}
+	where $\hat{m}(t)$ is the Hilbert transform of $m(t)$ and the factor $\tfrac{1}{2}$ is the half of the DSB spectrum that was thrown away. Coherent detection removes the $\hat{m}(t)$ term (it is in quadrature with the local oscillator) and returns $\tfrac{A_c}{2}m(t)$, so the detector output is multiplied by $2$ in the code.
+
+	The filtering method has a practical catch: the LSB and USB touch at $f_c$, separated only by twice the lowest frequency in the message. For this speech clip there is energy down to about \SI{100}{\hertz}, so a filter would have to go from pass to stop within roughly \SI{200}{\hertz} at a centre frequency of \SI{100}{\kilo\hertz}. An ideal filter can do this; a real one cannot.
+
+	\subsection{Results}
+
+	\subsubsection{Steps 4--5: DSB-SC and Ideal SSB}
+
+	\fig{0.85}{\imgSsbDsb}{DSB-SC signal before the sideband filter.}{fig:ssbdsb}
+	\fig{0.85}{\imgSsbIdeal}{SSB-SC (LSB) after the ideal band-pass filter.}{fig:ssbideal}
+
+	The ideal filter removes the USB completely: the spectrum in Figure~\ref{fig:ssbideal} ends abruptly at \SI{100}{\kilo\hertz} and occupies only \SI{4}{\kilo\hertz}. The time-domain amplitude is about half that of the DSB-SC signal, as predicted by Equation~\eqref{eq:ssb}.
+
+	\subsubsection{Step 6: Coherent Detection (Ideal Filters)}
+
+	\fig{0.85}{\imgSsbCohIdeal}{Coherent detection of the ideal SSB signal.}{fig:ssbcohideal}
+
+	The received signal (Figure~\ref{fig:ssbcohideal}) is a near-perfect copy of the message (error $\approx 0.1\,\%$) and sounds identical to it: half the bandwidth costs nothing in quality when the filters are ideal.
+
+	\subsubsection{Step 7: Practical 4th-Order Butterworth Filters}
+
+	The ideal filters are replaced by a 4th-order Butterworth band-pass over $[f_c-W, f_c]$ (MATLAB's \texttt{butter} doubles the order for band-pass designs, giving an 8th-order filter) and a 4th-order Butterworth low-pass at $W$ in the detector. Both are applied causally, as real hardware would.
+
+	\fig{0.85}{\imgSsbButterResp}{Magnitude response of the Butterworth sideband filter compared with the ideal one.}{fig:butterresp}
+	\fig{0.85}{\imgSsbButter}{SSB signal produced by the Butterworth sideband filter.}{fig:ssbbutter}
+
+	Figure~\ref{fig:butterresp} shows the problem directly: the Butterworth filter is only \SI{-3}{\decibel} at $f_c$ and still gives only about \SI{14}{\decibel} of attenuation \SI{1}{\kilo\hertz} into the USB. The result (Figure~\ref{fig:ssbbutter}) is not a single sideband any more: a large part of the USB leaks through (only about \SI{6.5}{\decibel} below the LSB), so the transmitted bandwidth is no longer $W$, and in a frequency-division multiplexed system this leakage would interfere with the neighbouring channel.
+
+	\fig{0.85}{\imgSsbCohButter}{Coherent detection using the Butterworth filters.}{fig:ssbcohbutter}
+	\fig{0.85}{\imgSsbButterCmp}{Butterworth-filtered SSB output compared with the message.}{fig:ssbbuttercmp}
+
+	After detection (Figures~\ref{fig:ssbcohbutter} and \ref{fig:ssbbuttercmp}) the speech is still intelligible, but the waveform no longer matches the message. Two effects combine: the low audio frequencies, which sit right at the filter edge near $f_c$, are attenuated and their leaked USB images are added back with a different phase; and the Butterworth filters have a strongly \emph{non-linear} phase near their band edges, so different frequencies are delayed by different amounts. The waveform error is therefore very large, while the error between the magnitude spectra, which ignores phase and is closer to what the ear perceives, is far smaller (both are in Listing~\ref{lst:logtwo}).
+
+	\subsubsection{Step 8: Ideal SSB under Noise}
+
+	\fig{0.82}{\imgSsbZero}{SSB coherent detection at SNR $=\SI{0}{\decibel}$.}{fig:ssbzero}
+	\fig{0.82}{\imgSsbTen}{SSB coherent detection at SNR $=\SI{10}{\decibel}$.}{fig:ssbten}
+	\fig{0.82}{\imgSsbThirty}{SSB coherent detection at SNR $=\SI{30}{\decibel}$.}{fig:ssbthirty}
+
+	The behaviour mirrors DSB-SC: hiss at \SI{0}{\decibel}, faint at \SI{10}{\decibel}, clean at \SI{30}{\decibel}. Numerically, the SSB output SNR is about \SI{15}{\decibel} above the channel SNR, \SI{3}{\decibel} less than DSB-SC. The reason is that the detector's low-pass filter collects noise from \emph{both} sides of $f_c$ ($2W$ of noise bandwidth) while the SSB signal occupies only one side ($W$), and SSB has no coherent two-sideband gain. A real SSB receiver places a band-pass filter of width $W$ before the detector; this would remove half of that noise and bring SSB to exactly the same output SNR as DSB-SC, in agreement with the lecture result that DSB-SC and SSB have the same figure of merit.
+
+	\subsubsection{Step 9: SSB-TC with an Envelope Detector}
+
+	\fig{0.85}{\imgSsbTc}{SSB-TC (LSB) signal: carrier plus the lower sideband.}{fig:ssbtc}
+	\fig{0.85}{\imgSsbTcEnv}{Envelope detector output for SSB-TC compared with the message.}{fig:ssbtcenv}
+
+	Adding a carrier $A = 2\max|m(t)|$ to the SSB signal gives an envelope of
+	\begin{equation}
+		\big|u_{\text{SSB-TC}}\big| = \sqrt{\Big(A + \tfrac{1}{2}m(t)\Big)^2 + \Big(\tfrac{1}{2}\hat{m}(t)\Big)^2}
+		\;\approx\; A + \tfrac{1}{2}m(t) \quad \text{when } A \gg |m(t)|.
+	\end{equation}
+	The detector recovers the message well (Figure~\ref{fig:ssbtcenv}), but not perfectly: the $\hat{m}(t)$ term never vanishes and leaves an error of about $6\,\%$, compared with $<0.1\,\%$ for DSB-TC. Making the error smaller requires an even larger carrier, which makes the already poor power efficiency worse. SSB-TC therefore keeps SSB's bandwidth advantage ($B_T = W$) but gives up its power efficiency in exchange for a simpler receiver.
+
+	\begin{answer}[Disadvantages of SSB observed in this experiment]
+		\begin{itemize}[leftmargin=*]
+			\item \textbf{Sideband filtering is impractical} for messages with low-frequency content: a realizable filter either lets part of the unwanted sideband through or cuts into the wanted one (Step 7).
+			\item \textbf{Practical filters add phase distortion}, which changes the waveform even when the spectrum is roughly preserved.
+			\item \textbf{The receiver must be coherent}: an envelope detector only works if a large carrier is added (SSB-TC), and even then it is only approximate because of the $\hat{m}(t)$ term (Step 9).
+		\end{itemize}
+	\end{answer}
+
+	\subsubsection{Numerical Results}
+
+	\safeterminal{\logExpTwo}{Experiment 2 results log (\texttt{Figures/exp2\_results.txt})\label{lst:logtwo}}
+
+	\subsection{MATLAB Implementation}
+
+	The Butterworth filters are used as second-order sections (\texttt{zp2sos} + \texttt{sosfilt}) rather than as a single $[b, a]$ pair. A \SI{4}{\kilo\hertz} pass band at $F_s = \SI{500}{\kilo\hertz}$ places all eight poles extremely close to $z=1$, and expanding them into one long polynomial loses enough numerical precision to make the filter unstable. Cascaded biquads keep each section well conditioned; the filter itself is unchanged.
+
+	\safelstinputlisting{exp2\_ssb.m}{\codeExpTwo}{Experiment 2: SSB generation, coherent and envelope detection}
+
+	\newpage
+	% ============================================================
+	\section{Experiment 3: Frequency Modulation}
+	% ============================================================
+
+	\subsection{Theory}
+
+	In FM the message changes the instantaneous frequency of the carrier, $f_i(t) = f_c + k_f\, m(t)$. Since phase is the integral of frequency,
+	\begin{equation}
+		u(t) = A_c \cos\!\Big(2\pi f_c t + 2\pi k_f \int_{0}^{t} m(\tau)\ud\tau\Big),
+		\qquad
+		\beta = \frac{\Delta f_{\max}}{W} = \frac{k_f \max|m(t)|}{W}.
+		\label{eq:fm}
+	\end{equation}
+	The modulation index $\beta$ decides the character of the signal:
+	\begin{itemize}
+		\item \textbf{NBFM} ($\beta \ll 1$): the phase term $\varphi(t) = 2\pi k_f \int_0^t m(\tau)\ud\tau$ is small, $|\varphi(t)| \ll 1$, so $\cos\varphi \approx 1$ and $\sin\varphi \approx \varphi$:
+		\begin{equation}
+			u(t) \approx A_c\cos(2\pi f_c t) - A_c\,\varphi(t)\sin(2\pi f_c t).
+			\label{eq:nbfm}
+		\end{equation}
+		This is a carrier plus a DSB-SC term, exactly like AM, except that the sideband term is in \emph{quadrature} with the carrier and carries $\varphi(t)$, the \emph{integral} of the message, instead of $m(t)$. Its bandwidth is $\approx 2W$.
+		\item \textbf{WBFM} ($\beta \gg 1$): the signal sweeps over a wide band, and by Carson's rule $B_T \approx 2(\beta+1)W = 2(\Delta f + W)$.
+	\end{itemize}
+
+	The values of $\beta$ were chosen first and $k_f$ was derived from Equation~\eqref{eq:fm}, $k_f = \beta W / \max|m(t)|$, so each signal is narrowband or wideband by construction.
+
+	\paragraph{Demodulation.} Differentiating $u(t)$ gives
+	\begin{equation}
+		\frac{\ud u}{\ud t} = -2\pi A_c\big[f_c + k_f m(t)\big]\sin\!\big(\theta(t)\big),
+	\end{equation}
+	an AM-like signal whose envelope $2\pi A_c[f_c + k_f m(t)]$ is linear in the message. An envelope detector followed by removing the constant $f_c$ term and scaling by $1/k_f$ recovers $m(t)$. In discrete time, \texttt{diff} has a gain of $2F_s\sin(\pi f/F_s)$ instead of $2\pi f$ (about $6\,\%$ low at \SI{100}{\kilo\hertz} and not linear); the code inverts this gain exactly with an $\arcsin$, so the result is not biased by the approximation.
+
+	\subsection{Results}
+
+	\subsubsection{Step 2: NBFM and WBFM Spectra}
+
+	\fig{0.85}{\imgNbfm}{NBFM signal ($\beta = 0.1$), spectrum in dB around $f_c$.}{fig:nbfm}
+	\fig{0.85}{\imgWbfm}{WBFM signal ($\beta = 5$), spectrum in dB around $f_c$.}{fig:wbfm}
+
+	\begin{answer}[Step 2: What can we make out of the spectra?]
+		\begin{itemize}[leftmargin=*]
+			\item In both cases the waveform has a \textbf{constant envelope}: all the information is in the zero crossings, which is why a limiter can strip amplitude noise and why FM tolerates non-linear amplifiers. (The small dips in the full-length waveform plots are a display artifact: only five samples are taken per carrier cycle, and they do not always land on the peaks.)
+			\item \textbf{NBFM looks like AM} (Figure~\ref{fig:nbfm}): a strong carrier at \SI{100}{\kilo\hertz} with sidebands on either side, occupying $\approx 2W = \SI{8}{\kilo\hertz}$, the same bandwidth as DSB (Carson's band holds $99.999\,\%$ of the power). Equation~\eqref{eq:nbfm} explains this. The sidebands are the spectrum of $\varphi(t)$, i.e.\ $M(f)$ weighted by $k_f/f$, so they fall off with frequency faster than the message spectrum itself. The difference from AM is in the phase: the NBFM sidebands are in quadrature with the carrier, so the envelope stays (almost) constant instead of following $m(t)$.
+			\item \textbf{WBFM is much wider} (Figure~\ref{fig:wbfm}): the energy spreads over roughly $f_c \pm \SI{24}{\kilo\hertz}$, consistent with Carson's rule ($2(5+1)\times 4 = \SI{48}{\kilo\hertz}$). The carrier is no longer dominant, and the spectral shape follows how often each instantaneous frequency is visited: speech spends most of its time at small amplitudes, so the spectrum is peaked at $f_c$ and tapers toward $f_c\pm\Delta f$.
+		\end{itemize}
+	\end{answer}
+
+	\begin{answer}[Step 3: Condition for NBFM / WBFM]
+		The deciding quantity is the modulation index $\beta = \Delta f_{\max}/W$:
+		\begin{itemize}[leftmargin=*]
+			\item \textbf{NBFM:} the phase deviation must stay small, $|\varphi(t)| \ll 1$ for all $t$, so that $\sin\varphi \approx \varphi$ and $\cos\varphi \approx 1$ hold and only the first pair of sidebands is significant. For a tone $\varphi$ peaks at exactly $\beta$, so the condition reads $\beta \ll 1$ (the lectures place the boundary between NBFM and WBFM at $\beta \approx 0.5$). Here $\beta = 0.1$, i.e.\ a peak deviation of only \SI{400}{\hertz}.
+			\item \textbf{WBFM:} $\beta \gg 1$, so that many sideband pairs are significant and the bandwidth is set by the deviation ($B_T \approx 2\Delta f$) rather than by the message. Here $\beta = 5$, i.e.\ \SI{20}{\kilo\hertz} of deviation.
+		\end{itemize}
+		For speech, $\beta \ll 1$ is necessary but not sufficient: $\varphi(t)$ integrates $m(t)$, which weights each component by $1/f$, so the strong low-frequency content swings the phase further than $\beta$ suggests (peak $\approx 2.2$~rad, RMS $\approx 0.6$~rad for $\beta = 0.1$, Listing~\ref{lst:logthree}). The strict condition is therefore violated at the loudest low-pitched instants, yet the signal is still narrowband where it matters: Carson's \SI{8.8}{\kilo\hertz} band holds $99.999\,\%$ of the power and the spectrum keeps its AM-like shape.
+	\end{answer}
+
+	\begin{answer}[AM vs.\ NBFM: similarities and differences]
+		\begin{itemize}[leftmargin=*]
+			\item \textbf{Similar:} both consist of a carrier plus one pair of sidebands obtained by a product with $\cos$/$\sin(2\pi f_c t)$ (Equation~\eqref{eq:nbfm}), so both occupy $B_T \approx 2W$ and their spectra look alike (compare Figures~\ref{fig:dsbtc} and \ref{fig:nbfm}).
+			\item \textbf{Different:} the NBFM sidebands are in \emph{quadrature} with the carrier (for a tone, the lower side-frequency has the opposite sign), so the resultant only rotates in phase and the envelope stays constant, whereas the AM envelope follows $A+m(t)$. NBFM carries $\varphi(t)$, the integral of the message, so its sidebands are shaped by $M(f)/f$ instead of $M(f)$. Consequently an envelope detector recovers AM directly but recovers nothing from NBFM without the differentiator of Step 4.
+		\end{itemize}
+	\end{answer}
+
+	\subsubsection{Step 4: Differentiator + Envelope Detector}
+
+	\fig{0.85}{\imgNbfmDemod}{NBFM demodulated by a differentiator and an envelope detector.}{fig:nbfmdemod}
+	\fig{0.85}{\imgWbfmDemod}{WBFM demodulated by a differentiator and an envelope detector.}{fig:wbfmdemod}
+
+	Both signals are recovered with an error of about $1\,\%$ and sound like the original. NBFM is the more delicate case: the useful change in the envelope after differentiation is only $k_f m(t)/f_c \approx 0.4\,\%$ of its size, so any small imperfection in the envelope is magnified $250$ times in the output. One such imperfection is a short spike at the two ends of the signal, caused by \texttt{hilbert} treating the clip as periodic; the first and last \SI{10}{\milli\second} (silence in this recording) are muted to remove it. The same sensitivity is the reason NBFM, unlike WBFM, does not provide FM's noise advantage: with a small deviation, a small amount of noise is already comparable to the signal.
+
+	\subsubsection{Numerical Results}
+
+	\safeterminal{\logExpThree}{Experiment 3 results log (\texttt{Figures/exp3\_results.txt})\label{lst:logthree}}
+
+	\subsection{MATLAB Implementation}
+
+	\safelstinputlisting{exp3\_fm.m}{\codeExpThree}{Experiment 3: NBFM and WBFM generation and demodulation}
+
+	\newpage
+	% ============================================================
+	\section{Conclusions}
+	% ============================================================
+
+	\begin{table}[H]
+		\centering
+		\caption{Comparison of the Simulated Schemes}
+		\label{tab:summary}
+		\small
+		\begin{tabularx}{\textwidth}{@{}lccX@{}}
+			\toprule
+			\textbf{Scheme} & \textbf{Bandwidth} & \textbf{Receiver} & \textbf{Main observation} \\
+			\midrule
+			DSB-TC & $2W = \SI{8}{\kilo\hertz}$ & Envelope & Perfect, simple recovery; $<1\,\%$ of the power carries the message. \\
+			DSB-SC & $2W = \SI{8}{\kilo\hertz}$ & Coherent & All power is useful, but $\Delta f$ causes beating and $\phi$ attenuates by $\cos\phi$. \\
+			SSB-SC & $W = \SI{4}{\kilo\hertz}$ & Coherent & Perfect with ideal filters; real filters leak the other sideband and distort the phase. \\
+			SSB-TC & $W = \SI{4}{\kilo\hertz}$ & Envelope & Works, but only approximately ($\hat{m}(t)$ term) and with a large carrier. \\
+			NBFM & $\approx 2W$ & Diff.\ + ED & Spectrum like AM, constant envelope. \\
+			WBFM & $2(\beta{+}1)W = \SI{48}{\kilo\hertz}$ & Diff.\ + ED & Six times the DSB bandwidth, constant envelope, accurate recovery. \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+
+	\begin{itemize}
+		\item \textbf{Power vs.\ receiver cost (DSB).} DSB-TC's carrier makes the envelope detector possible, but for speech it consumes more than $99\,\%$ of the transmitted power. DSB-SC spends all of its power on the message but needs a receiver that knows the carrier's frequency and phase. The local-oscillator tests show how strict that requirement is: a \SI{100}{\hertz} error ($0.1\,\%$ of $f_c$) severely distorted the signal, while a fixed $20^\circ$ phase error only reduced the volume by \SI{0.5}{\decibel}.
+		\item \textbf{Bandwidth vs.\ implementation (SSB).} SSB halves the bandwidth with no loss in quality \emph{in theory}. In practice the sideband filter is the bottleneck: with sidebands only \SI{200}{\hertz} apart at \SI{100}{\kilo\hertz}, a 4th-order Butterworth filter could not separate them. This explains why practical SSB systems band-limit speech to \SIrange{300}{3400}{\hertz} (leaving a gap at $f_c$), use the phase-shift (Hilbert) method, or accept a vestige of the other sideband (VSB).
+		\item \textbf{Noise.} With ideal coherent detection, DSB-SC reached exactly the lecture's figure of merit of $1$: its output SNR equals the received power over the noise in the message bandwidth $W$, which here is \SI{17.96}{\decibel} above the full-band channel SNR. Our SSB receiver came out \SI{3}{\decibel} lower only because it has no sideband filter before the mixer; with that filter the two schemes perform equally (figure of merit $1$ for both), as predicted by the lecture, while SSB uses half the bandwidth.
+		\item \textbf{Bandwidth vs.\ robustness (FM).} FM moves the information from the amplitude into the frequency, giving a constant envelope. NBFM is as compact as AM but gives no noise advantage; WBFM uses several times more bandwidth, and that extra bandwidth is precisely what FM trades for its noise immunity.
+	\end{itemize}
+
+	% ============================================================
+	\appendix
+	\section{Shared Helper Functions}
+	\label{app:utils}
+	% ============================================================
+
+	All three experiment scripts add \texttt{Code/utils} to the MATLAB path and call the functions below. Each one implements a single operation from the theory.
+
+	\safelstinputlisting{ideal\_filter.m}{\utilDir/ideal_filter.m}{Ideal (brick-wall) low-pass / band-pass filter}
+	\safelstinputlisting{coherent\_detect.m}{\utilDir/coherent_detect.m}{Coherent (product) detector}
+	\safelstinputlisting{envelope\_detect.m}{\utilDir/envelope_detect.m}{Envelope detector}
+	\safelstinputlisting{fm\_modulate.m}{\utilDir/fm_modulate.m}{FM modulator with a chosen modulation index}
+	\safelstinputlisting{fm\_demodulate.m}{\utilDir/fm_demodulate.m}{FM demodulator: differentiator + envelope detector}
+	\safelstinputlisting{add\_noise.m}{\utilDir/add_noise.m}{Additive white Gaussian noise at a target SNR}
+	\safelstinputlisting{get\_spectrum.m}{\utilDir/get_spectrum.m}{Centered spectrum}
+	\safelstinputlisting{freq\_axis.m}{\utilDir/freq_axis.m}{Frequency axis for \texttt{fftshift}}
+	\safelstinputlisting{relative\_error.m}{\utilDir/relative_error.m}{Normalized RMS (waveform) error}
+	\safelstinputlisting{spectral\_error.m}{\utilDir/spectral_error.m}{Magnitude-spectrum error}
+	\safelstinputlisting{plot\_time\_freq.m}{\utilDir/plot_time_freq.m}{Time and frequency domain plot}
+	\safelstinputlisting{plot\_time.m}{\utilDir/plot_time.m}{Waveform comparison plot with zoom}
+	\safelstinputlisting{save\_figure.m}{\utilDir/save_figure.m}{Figure export}
+	\safelstinputlisting{load\_message.m}{\utilDir/load_message.m}{Audio loading}
+	\safelstinputlisting{play\_and\_save.m}{\utilDir/play_and_save.m}{Playback and audio export}
+	\safelstinputlisting{log\_result.m}{\utilDir/log_result.m}{Results logging}
+	\safelstinputlisting{project\_root.m}{\utilDir/project_root.m}{Project folder lookup}
+	\safelstinputlisting{run\_all.m}{\codeRunAll}{Runs all three experiments}
+
+\end{document}

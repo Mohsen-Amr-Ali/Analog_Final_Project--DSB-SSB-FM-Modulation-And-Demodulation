@@ -1,0 +1,9 @@
+[Step 6] Ideal SSB, coherent detection: error = 0.11 %
+[Step 7] Butterworth SSB: USB leakage = -6.47 dB relative to the LSB
+         Butterworth detection: waveform error = 192.63 %, magnitude-spectrum error = 32.95 %
+         (ideal-filter detection for comparison: magnitude-spectrum error = 0.11 %)
+[Step 8] Ideal SSB under AWGN:
+   SNR =  0 dB -> error =  17.89 %, output SNR = 14.95 dB
+   SNR = 10 dB -> error =   5.66 %, output SNR = 24.94 dB
+   SNR = 30 dB -> error =   0.58 %, output SNR = 44.81 dB
+[Step 9] SSB-TC + envelope detector: error = 5.94 %
