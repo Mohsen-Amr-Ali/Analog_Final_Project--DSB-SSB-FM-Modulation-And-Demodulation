@@ -10,21 +10,21 @@
 % ============================================================
 
 % --- TEAM (sorted by ID) ---
-\newcommand{\memberOne}{Malak Hussein -- 8831}
-\newcommand{\memberTwo}{Moatassem Khaled -- 9183}
-\newcommand{\memberThree}{Hazem Essam -- 9255}
-\newcommand{\memberFour}{Ziad Abdelnasser -- 9379}
-\newcommand{\memberFive}{Youssef Amr -- 9407}
-\newcommand{\memberSix}{Mohamed Ashraf -- 9621}
-\newcommand{\memberSeven}{Mohsen Amr -- 9655}
+\newcommand{\memberOneName}{Malak Hussein}       \newcommand{\memberOneID}{8831}
+\newcommand{\memberTwoName}{Moatassem Khaled}    \newcommand{\memberTwoID}{9183}
+\newcommand{\memberThreeName}{Hazem Essam}       \newcommand{\memberThreeID}{9255}
+\newcommand{\memberFourName}{Ziad Abdelnasser}   \newcommand{\memberFourID}{9379}
+\newcommand{\memberFiveName}{Youssef Amr}        \newcommand{\memberFiveID}{9407}
+\newcommand{\memberSixName}{Mohamed Ashraf}      \newcommand{\memberSixID}{9621}
+\newcommand{\memberSevenName}{Mohsen Amr}        \newcommand{\memberSevenID}{9655}
 
-% Two columns, read top-to-bottom then left-to-right (ascending IDs)
+% Four columns: name | ID || name | ID (ascending IDs, top-to-bottom then left-to-right)
 \newcommand{\teamTable}{%
-	\begin{tabular}{l@{\hspace{3em}}l}
-		\memberOne   & \memberFive  \\
-		\memberTwo   & \memberSix   \\
-		\memberThree & \memberSeven \\
-		\memberFour  &              \\
+	\begin{tabular}{l@{\hspace{1.2em}}r@{\hspace{3em}}l@{\hspace{1.2em}}r}
+		\memberOneName   & \memberOneID   & \memberFiveName  & \memberFiveID  \\
+		\memberTwoName   & \memberTwoID   & \memberSixName   & \memberSixID   \\
+		\memberThreeName & \memberThreeID & \memberSevenName & \memberSevenID \\
+		\memberFourName  & \memberFourID  &                  &                \\
 	\end{tabular}%
 }
 
