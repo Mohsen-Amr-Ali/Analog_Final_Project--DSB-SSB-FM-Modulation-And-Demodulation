@@ -236,7 +236,7 @@
 \newcommand{\maketitlepage}{%
 	\begin{titlepage}
 		\begin{center}
-			\safeinclude[width=0.18\textwidth, height=0.13\textheight, keepaspectratio]{\imgAULogo}\\[0.5cm]
+			\safeinclude[width=0.24\textwidth, height=0.17\textheight, keepaspectratio]{\imgAULogo}\\[0.5cm]
 			{\Large \textbf{Alexandria University}}\\[0.3em]
 			{\large Faculty of Engineering}\\[0.15em]
 			{\large \departmentName}\\[1.2cm]
@@ -246,16 +246,14 @@
 			{\large \itshape \projectSubtitle}\\[1.0cm]
 
 			\textbf{Team Members:}\\[0.6em]
-			\teamTable\\[0.9cm]
-
-			\ifdefined\imgQRCode
-				\href{\repoURL}{\safeinclude[width=0.24\textwidth, height=0.16\textheight, keepaspectratio]{\imgQRCode}}\\[0.2em]
-				{\footnotesize \textit{Scan or click to view the project repository}}\\
-			\fi
+			\teamTable
 
 			\vfill
-			\textit{Alexandria University, Faculty of Engineering}\\
-			\textit{\departmentName}\\[0.15cm]
+			\ifdefined\imgQRCode
+				\href{\repoURL}{\safeinclude[width=0.24\textwidth, height=0.16\textheight, keepaspectratio]{\imgQRCode}}\\[0.2em]
+				{\footnotesize \textit{Scan or click to view the project repository}}\\[0.8cm]
+			\fi
+
 			\rule{0.5\textwidth}{0.4pt}\\
 			\textbf{Academic Semester:} \academicYear\\[0.2em]
 			\textbf{Submission Date:} \submissionDate
