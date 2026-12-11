@@ -114,7 +114,9 @@
 
 	The barebone version used \texttt{(-N/2 : N/2-1)*(fs/N)}, which is only right when $N$ is even. Our resampled signals have $N = 4\,283\,834$ (even), but writing the general form means the code can never be silently half a bin off.
 
-	\paragraph{Scaling.} \texttt{get\_spectrum} divides the FFT by $f_s$. The FFT is a \emph{sum}; the Fourier transform is an \emph{integral}, $\int x(t)e^{-j2\pi ft}\ud t \approx \sum x[n]e^{-j2\pi f n/f_s}\cdot\tfrac{1}{f_s}$. So dividing by $f_s$ makes $|X(f)|$ approximate the continuous $|X(f)|$, which is why the DSB-SC peaks are exactly half the height of the message peaks (the $\tfrac12$ in $\tfrac12[M(f-f_c)+M(f+f_c)]$).
+	\paragraph{Scaling.} \texttt{get\_spectrum} divides the FFT by $f_s$. The FFT is a \emph{sum}; the Fourier transform is an \emph{integral}, $\int x(t)e^{-j2\pi ft}\ud t \approx \sum x[n]e^{-j2\pi f n/f_s}\cdot\tfrac{1}{f_s}$. So dividing by $f_s$ makes $|X(f)|$ approximate the continuous $|X(f)|$. It is used for the numbers (e.g.\ the USB-leakage energy in Experiment~2).
+
+	\paragraph{What the plots show.} The plotted spectra come from \texttt{get\_psd}, Welch's method: the signal is cut into overlapping windowed segments (about \SI{8}{\hertz} resolution) and their power spectra are averaged. One long FFT of speech has millions of bins that jump up and down randomly, which is why raw spectra look like a dense, spiky block; averaging keeps only the real shape. The result is a power spectral density in dB/Hz. Long time signals are drawn by \texttt{envelope\_band}: only the min and max in each of 2000 columns, i.e.\ the outline. Comparison figures add an error panel, received $-$ original, on the same scale as the message, so a perfect fit is a flat line.
 
 	\subsection{The Ideal Filter}
 

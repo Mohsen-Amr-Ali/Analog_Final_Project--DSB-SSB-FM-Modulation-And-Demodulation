@@ -1,5 +1,5 @@
 function fig = plot_time_freq(x, fs, fig_title, f_limit, use_db, t_zoom)
-% PLOT_TIME_FREQ  One figure, two tiles: waveform (top) and spectrum (bottom).
+% PLOT_TIME_FREQ  Waveform (top), optional carrier zoom (middle), spectrum (bottom).
 %
 %   fig = plot_time_freq(x, fs, fig_title, f_limit, use_db, t_zoom)
 %
@@ -8,66 +8,69 @@ function fig = plot_time_freq(x, fs, fig_title, f_limit, use_db, t_zoom)
 %     fs        - Its sampling frequency (Hz)
 %     fig_title - Title shown on the figure and used as its window name
 %     f_limit   - Optional [f_min f_max] (Hz) to zoom the spectrum
-%     use_db    - Optional, true -> spectrum in dB (default false)
+%     use_db    - Kept for compatibility: the spectrum is always a PSD in dB
 %     t_zoom    - Optional [t_start t_end] (s): adds a middle tile that zooms
 %                 into a few carrier cycles
 %
-%   dB is used when one component dwarfs the rest: a transmitted carrier
-%   is ~250x taller than the sidebands next to it, so on a linear axis the
-%   sidebands (the actual information) would be invisible.
-%
-%   t_zoom is used for the modulated signals: 8.5 s of a 100 kHz carrier
-%   is ~850,000 cycles, so the full view can only show the envelope as a
-%   solid band. The zoomed tile shows the individual carrier cycles.
+%   - Full-length view: drawn as a min/max band (envelope_band), so a signal
+%     with millions of samples shows its outline instead of a solid block.
+%   - Spectrum: Welch PSD in dB (get_psd). dB keeps both a carrier ~250x
+%     taller than its sidebands and the sidebands themselves visible, and
+%     the averaging removes the dense spikes of a raw FFT.
 
     if nargin < 4, f_limit = []; end
-    if nargin < 5, use_db = false; end
     if nargin < 6, t_zoom = []; end
     n_tiles = 2 + ~isempty(t_zoom);
+    blue = [0 0.447 0.741];
 
     t = (0 : length(x)-1).' / fs;
-    [X, f] = get_spectrum(x, fs);
 
-    fig = figure('Name', fig_title, 'NumberTitle', 'off', 'Position', [100 100 900 300*n_tiles]);
+    fig = figure('Name', fig_title, 'NumberTitle', 'off', 'Position', [100 100 900 280*n_tiles]);
+    apply_light_theme(fig);
     tl  = tiledlayout(fig, n_tiles, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
     title(tl, fig_title, 'FontWeight', 'bold');
 
-    % --- Time domain ---
+    % --- Full-length time domain (outline) ---
     nexttile(tl);
-    plot(t, x, 'Color', '#0072BD');
+    [t_band, lower, upper] = envelope_band(x, fs, 2000);
+    fill([t_band; flipud(t_band)], [upper; flipud(lower)], blue, ...
+         'FaceAlpha', 0.35, 'EdgeColor', 'none'); hold on;
+    plot(t_band, upper, 'Color', blue, 'LineWidth', 0.8);
+    plot(t_band, lower, 'Color', blue, 'LineWidth', 0.8); hold off;
     xlabel('Time (s)'); ylabel('Amplitude');
-    title('Time Domain'); grid on;
+    title('Time Domain (full length, outline)'); grid on; box on;
     xlim([0 t(end)]);
+    ylim(1.15 * max(abs(x)) * [-1 1]);           % symmetric: 0 sits in the middle
 
     % --- Zoomed time domain (optional) ---
     if ~isempty(t_zoom)
         nexttile(tl);
         in_window = t >= t_zoom(1) & t <= t_zoom(2);
-        plot(t(in_window)*1e3, x(in_window), '.-', 'Color', '#0072BD', 'LineWidth', 1, 'MarkerSize', 8);   % dots = samples (only 5 per cycle at Fs = 5Fc)
-        xlabel('Time (ms)'); ylabel('Amplitude');
-        title(sprintf('Zoom: %.1f ms to %.1f ms', 1e3*t_zoom(1), 1e3*t_zoom(2))); grid on;
-        xlim(1e3*t_zoom);
+        % dots = the actual samples (only 5 per carrier cycle at Fs = 5Fc)
+        plot(1e3*(t(in_window) - t_zoom(1)), x(in_window), '.-', ...
+             'Color', blue, 'LineWidth', 0.8, 'MarkerSize', 7);
+        xlabel(sprintf('Time after t = %.1f s (ms)', t_zoom(1))); ylabel('Amplitude');
+        title('Zoom: individual carrier cycles'); grid on;
+        xlim(1e3*(t_zoom - t_zoom(1)));
+        ylim(1.15 * max(abs(x)) * [-1 1]);
     end
 
-    % --- Frequency domain ---
+    % --- Spectrum (Welch PSD in dB) ---
     nexttile(tl);
-    % kHz on the axis: the audio is at 48 kHz but the modulated signals at
-    % 500 kHz, and kHz keeps the tick labels readable in both cases.
-    if use_db
-        X_db = 20*log10(abs(X) + eps);    % eps avoids log10(0) = -Inf
-        plot(f/1e3, X_db, 'Color', '#D95319');
-        ylabel('|X(f)| (dB)');
-        ylim([max(X_db) - 100, max(X_db) + 5]);   % 100 dB of dynamic range
+    [psd_db, f] = get_psd(x, fs);
+    if ~isempty(f_limit)
+        in_view = f >= f_limit(1) & f <= f_limit(2);
     else
-        plot(f/1e3, abs(X), 'Color', '#D95319');
-        ylabel('|X(f)|');
+        in_view = true(size(f));
     end
-    xlabel('Frequency (kHz)');
-    title('Magnitude Spectrum'); grid on;
-
+    plot(f/1e3, psd_db, 'Color', [0.85 0.325 0.098], 'LineWidth', 0.9);
+    xlabel('Frequency (kHz)'); ylabel('PSD (dB/Hz)');
+    title('Power Spectral Density (Welch)'); grid on;
     if ~isempty(f_limit)
         xlim(f_limit/1e3);
     else
         xlim([f(1) f(end)]/1e3);
     end
+    top = max(psd_db(in_view));
+    ylim([top - 90, top + 5]);                  % 90 dB of dynamic range
 end

@@ -10,6 +10,7 @@ function play_and_save(x, fs, file_name, play_audio)
 %     discussion without re-running the whole simulation.
 %   - fs must be the AUDIO rate (48 kHz), so every signal is resampled
 %     back down before it gets here.
+%   - The .wav file is always written, even in quiet mode.
 
     x = x(:) / max(abs(x)) * 0.99;
 
@@ -19,7 +20,9 @@ function play_and_save(x, fs, file_name, play_audio)
     end
     audiowrite(fullfile(out_dir, [file_name, '.wav']), x, fs);
 
-    if play_audio
+    % run_all.m can switch playback off for the whole run (quiet mode)
+    % without touching the PLAY_AUDIO setting inside the experiment files.
+    if play_audio && ~is_quiet_run()
         fprintf('   [PLAYING] %s ...\n', file_name);
         sound(x, fs);
         pause(length(x)/fs + 0.5);   % wait for it to finish before the next one

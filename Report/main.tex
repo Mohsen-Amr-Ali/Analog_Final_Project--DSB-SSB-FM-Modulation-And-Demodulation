@@ -179,7 +179,7 @@
 			\toprule
 			\textbf{File} & \textbf{Purpose} \\
 			\midrule
-			\texttt{run\_all.m} & Runs the three experiments in order. \\
+			\texttt{run\_all.m} & Runs the three experiments in order; in quiet mode it plays no sound and opens no windows, and it logs the whole run. \\
 			\texttt{exp1\_dsb.m}, \texttt{exp2\_ssb.m}, \texttt{exp3\_fm.m} & One script per experiment, sectioned by handout step. \\
 			\midrule
 			\texttt{ideal\_filter.m} & Brick-wall low-pass / band-pass filter applied on the FFT. \\
@@ -188,9 +188,10 @@
 			\texttt{fm\_modulate.m}, \texttt{fm\_demodulate.m} & FM with a chosen $\beta$; differentiator + envelope detector. \\
 			\texttt{add\_noise.m} & AWGN at a target SNR (same as \texttt{awgn(\ldots,'measured')}). \\
 			\texttt{get\_spectrum.m}, \texttt{freq\_axis.m} & Centered spectrum and its frequency axis (valid for odd and even lengths). \\
+			\texttt{get\_psd.m}, \texttt{envelope\_band.m} & Welch power spectral density for the plots; min/max outline of long signals for clean full-length plots. \\
 			\texttt{relative\_error.m}, \texttt{spectral\_error.m} & Waveform and magnitude-spectrum error metrics. \\
 			\texttt{plot\_time\_freq.m}, \texttt{plot\_time.m}, \texttt{save\_figure.m} & Plotting and 300-dpi figure export. \\
-			\texttt{load\_message.m}, \texttt{play\_and\_save.m}, \texttt{log\_result.m}, \texttt{project\_root.m} & Input/output utilities. \\
+			\texttt{load\_message.m}, \texttt{play\_and\_save.m}, \texttt{log\_result.m}, \texttt{project\_root.m}, \texttt{is\_quiet\_run.m}, \texttt{apply\_light\_theme.m} & Input/output utilities, quiet-mode flag and light figure theme. \\
 			\bottomrule
 		\end{tabularx}
 	\end{table}
@@ -203,6 +204,10 @@
 		\label{eq:err}
 	\end{equation}
 	where $0\,\%$ is a perfect copy and $100\,\%$ means the error is as strong as the message itself. For the noisy cases the output SNR, $10\log_{10}\!\left(\lVert m\rVert^2 / \lVert y-m\rVert^2\right)$, is reported as well.
+
+	\subsection{Reading the Figures}
+
+	Spectra are plotted as Welch power spectral density estimates in dB: averaging over many segments removes the random bin-to-bin spikes of a single long FFT and leaves the true spectral shape, while the dB scale keeps both a strong carrier and its much weaker sidebands visible. Full-length waveforms are drawn as their outline (the minimum and maximum in each pixel column), because millions of carrier cycles cannot be resolved on a page. Every figure that compares a received signal with the message has a third panel showing their difference on the same vertical scale: a perfect recovery is a flat line at zero.
 
 	\newpage
 	% ============================================================
@@ -524,16 +529,20 @@
 	\safelstinputlisting{fm\_demodulate.m}{\utilDir/fm_demodulate.m}{FM demodulator: differentiator + envelope detector}
 	\safelstinputlisting{add\_noise.m}{\utilDir/add_noise.m}{Additive white Gaussian noise at a target SNR}
 	\safelstinputlisting{get\_spectrum.m}{\utilDir/get_spectrum.m}{Centered spectrum}
+	\safelstinputlisting{get\_psd.m}{\utilDir/get_psd.m}{Welch power spectral density for plotting}
+	\safelstinputlisting{envelope\_band.m}{\utilDir/envelope_band.m}{Min/max outline of a long signal}
 	\safelstinputlisting{freq\_axis.m}{\utilDir/freq_axis.m}{Frequency axis for \texttt{fftshift}}
 	\safelstinputlisting{relative\_error.m}{\utilDir/relative_error.m}{Normalized RMS (waveform) error}
 	\safelstinputlisting{spectral\_error.m}{\utilDir/spectral_error.m}{Magnitude-spectrum error}
 	\safelstinputlisting{plot\_time\_freq.m}{\utilDir/plot_time_freq.m}{Time and frequency domain plot}
-	\safelstinputlisting{plot\_time.m}{\utilDir/plot_time.m}{Waveform comparison plot with zoom}
+	\safelstinputlisting{plot\_time.m}{\utilDir/plot_time.m}{Waveform comparison plot with zoom and error panel}
 	\safelstinputlisting{save\_figure.m}{\utilDir/save_figure.m}{Figure export}
 	\safelstinputlisting{load\_message.m}{\utilDir/load_message.m}{Audio loading}
 	\safelstinputlisting{play\_and\_save.m}{\utilDir/play_and_save.m}{Playback and audio export}
 	\safelstinputlisting{log\_result.m}{\utilDir/log_result.m}{Results logging}
 	\safelstinputlisting{project\_root.m}{\utilDir/project_root.m}{Project folder lookup}
+	\safelstinputlisting{is\_quiet\_run.m}{\utilDir/is_quiet_run.m}{Quiet-mode flag}
+	\safelstinputlisting{apply\_light\_theme.m}{\utilDir/apply_light_theme.m}{Light figure theme}
 	\safelstinputlisting{run\_all.m}{\codeRunAll}{Runs all three experiments}
 
 \end{document}
