@@ -10,17 +10,15 @@
     `-- Study_Guide/          study_guide.tex + study_guide.pdf (team only)
 
 ## Workflow
-1. In MATLAB: run `Code/run_all.m` (set `PLAY_AUDIO = false` at the top of a
-   script to run it silently). Figures/, Audio/ and the result logs are rewritten.
+1. In MATLAB: run `Code/run_all.m`. With `QUIET = true` (the default) it plays no
+   sound and opens no figure windows; Figures/, Audio/ and the result logs are rewritten.
 2. Recompile `Report/main.tex` (and `Study_Guide/study_guide.tex`). Both read the
    code, the figures and the logs directly from the folders above -- nothing is
    copied into the LaTeX folders.
 
-## Note on the current figures
-The figures and logs shipped with this first version were produced by a line-by-line
-Python replica of the MATLAB code (MATLAB was not available where it was built).
-Running run_all.m once regenerates them with MATLAB under the same file names; the
-noise cases will differ slightly (different random generator), everything else
-should match to within rounding.
+## Results
+The figures, audio and logs in this repository come from a MATLAB run of
+run_all.m (quiet mode). The full Command Window output of that run is in
+Figures/run_all_log.txt.
 
 Requires: Signal Processing Toolbox (resample, hilbert, butter, zp2sos, sosfilt, freqz).

@@ -2,8 +2,8 @@
 [Step 5] DC bias A = 0.4056  ->  modulation index = 0.50, DSB-TC power efficiency = 0.79 %
 [Step 7] Envelope detector error: DSB-TC = 0.08 %, DSB-SC = 145.19 %
 [Step 8] Coherent detection under AWGN (SNR measured over 0 -> 250 kHz):
-   SNR =  0 dB -> error =  12.65 %, output SNR = 17.96 dB
-   SNR = 10 dB -> error =   4.01 %, output SNR = 27.95 dB
-   SNR = 30 dB -> error =   0.41 %, output SNR = 47.81 dB
+   SNR =  0 dB -> error =  12.60 %, output SNR = 17.99 dB
+   SNR = 10 dB -> error =   4.00 %, output SNR = 27.95 dB
+   SNR = 30 dB -> error =   0.41 %, output SNR = 47.79 dB
 [Step 9] Frequency error (100.1 kHz): error = 122.67 %
 [Step 10] Phase error (20 deg): error = 5.99 % (theory 6.03 %)

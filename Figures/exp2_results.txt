@@ -3,7 +3,7 @@
          Butterworth detection: waveform error = 192.63 %, magnitude-spectrum error = 32.95 %
          (ideal-filter detection for comparison: magnitude-spectrum error = 0.11 %)
 [Step 8] Ideal SSB under AWGN:
-   SNR =  0 dB -> error =  17.89 %, output SNR = 14.95 dB
+   SNR =  0 dB -> error =  17.82 %, output SNR = 14.98 dB
    SNR = 10 dB -> error =   5.66 %, output SNR = 24.94 dB
-   SNR = 30 dB -> error =   0.58 %, output SNR = 44.81 dB
+   SNR = 30 dB -> error =   0.58 %, output SNR = 44.79 dB
 [Step 9] SSB-TC + envelope detector: error = 5.94 %

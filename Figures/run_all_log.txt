@@ -1,0 +1,60 @@
+-> Loaded "D:\01_University\7th Term\Analog\Final Project\eric.wav": 411248 samples, Fs = 48 kHz, duration = 8.57 s
+   [SAVED] Figures/exp1_01_original.png
+   [SAVED] Figures/exp1_02_filtered.png
+[Step 3] Ideal LPF: 95.46 % of the energy kept, relative error = 21.30 %
+[Step 5] DC bias A = 0.4056  ->  modulation index = 0.50, DSB-TC power efficiency = 0.79 %
+   [SAVED] Figures/exp1_03_dsb_tc.png
+   [SAVED] Figures/exp1_04_dsb_sc.png
+[Step 7] Envelope detector error: DSB-TC = 0.08 %, DSB-SC = 145.19 %
+   [SAVED] Figures/exp1_05_env_tc.png
+   [SAVED] Figures/exp1_06_env_sc.png
+[Step 8] Coherent detection under AWGN (SNR measured over 0 -> 250 kHz):
+   SNR =  0 dB -> error =  12.60 %, output SNR = 17.99 dB
+   [SAVED] Figures/exp1_07_coherent_snr0.png
+   SNR = 10 dB -> error =   4.00 %, output SNR = 27.95 dB
+   [SAVED] Figures/exp1_08_coherent_snr10.png
+   SNR = 30 dB -> error =   0.41 %, output SNR = 47.79 dB
+   [SAVED] Figures/exp1_09_coherent_snr30.png
+[Step 9] Frequency error (100.1 kHz): error = 122.67 %
+   [SAVED] Figures/exp1_10_freq_error.png
+   [SAVED] Figures/exp1_10b_freq_error_spectrum.png
+[Step 10] Phase error (20 deg): error = 5.99 % (theory 6.03 %)
+   [SAVED] Figures/exp1_11_phase_error.png
+-> Experiment 1 complete.
+-> Loaded "D:\01_University\7th Term\Analog\Final Project\eric.wav": 411248 samples, Fs = 48 kHz, duration = 8.57 s
+   [SAVED] Figures/exp2_01_dsb_sc.png
+   [SAVED] Figures/exp2_02_ssb_ideal.png
+[Step 6] Ideal SSB, coherent detection: error = 0.11 %
+   [SAVED] Figures/exp2_03_coherent_ideal.png
+[Step 7] Butterworth SSB: USB leakage = -6.47 dB relative to the LSB
+   [SAVED] Figures/exp2_04_ssb_butter.png
+   [SAVED] Figures/exp2_04b_butter_response.png
+         Butterworth detection: waveform error = 192.63 %, magnitude-spectrum error = 32.95 %
+         (ideal-filter detection for comparison: magnitude-spectrum error = 0.11 %)
+   [SAVED] Figures/exp2_05_coherent_butter.png
+   [SAVED] Figures/exp2_05b_butter_vs_original.png
+[Step 8] Ideal SSB under AWGN:
+   SNR =  0 dB -> error =  17.82 %, output SNR = 14.98 dB
+   [SAVED] Figures/exp2_06_coherent_snr0.png
+   SNR = 10 dB -> error =   5.66 %, output SNR = 24.94 dB
+   [SAVED] Figures/exp2_07_coherent_snr10.png
+   SNR = 30 dB -> error =   0.58 %, output SNR = 44.79 dB
+   [SAVED] Figures/exp2_08_coherent_snr30.png
+   [SAVED] Figures/exp2_09_ssb_tc.png
+[Step 9] SSB-TC + envelope detector: error = 5.94 %
+   [SAVED] Figures/exp2_10_ssb_tc_envelope.png
+-> Experiment 2 complete.
+-> Loaded "D:\01_University\7th Term\Analog\Final Project\eric.wav": 411248 samples, Fs = 48 kHz, duration = 8.57 s
+[NBFM] beta = 0.10 -> kf = 1972.5 Hz per unit amplitude, peak deviation = 0.40 kHz
+       Carson bandwidth 2(beta + 1)W = 8.8 kHz, holding 99.9995 % of the power
+       Phase deviation phi(t): peak = 2.23 rad, RMS = 0.58 rad
+   [SAVED] Figures/exp3_01_nbfm_spectrum.png
+       Demodulation error = 1.14 %
+   [SAVED] Figures/exp3_03_nbfm_demod.png
+[WBFM] beta = 5.00 -> kf = 98625.3 Hz per unit amplitude, peak deviation = 20.00 kHz
+       Carson bandwidth 2(beta + 1)W = 48.0 kHz, holding 99.9999 % of the power
+       Phase deviation phi(t): peak = 111.63 rad, RMS = 28.77 rad
+   [SAVED] Figures/exp3_02_wbfm_spectrum.png
+       Demodulation error = 1.09 %
+   [SAVED] Figures/exp3_04_wbfm_demod.png
+-> Experiment 3 complete.
